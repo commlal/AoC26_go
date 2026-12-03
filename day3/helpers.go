@@ -2,36 +2,11 @@ package main
 
 import (
 	"os"
-	"github.com/fatih/color"
 	"bufio"
-	"fmt"
 	"log"
 	"strings"
 
 )
-
-func dataChannel(filename string, c chan string) {
-	f, err := os.Open(filename)
-	if err != nil {
-        fmt.Printf(color.RedString("ERROR -- Unable to read file %v\n ERROR -- %v\n", filename, err))
-    }
-	defer f.Close()
-	s := bufio.NewScanner(f)
-	
-	for s.Scan() {
-		c <- s.Text()
-	}
-	close(c)
-	return
-}
-
-func instruction_count(program []string) map[string]int {
-	instruction_count := make(map[string]int)
-	for _, i := range(program) {
-		instruction_count[i] += 1
-	}
-	return instruction_count
-}
 
 func build_field(filename string) [][]string {
 	treeField := [][]string{}
@@ -50,18 +25,36 @@ func build_field(filename string) [][]string {
 }
 
 func find_pairs (ts treeSquare, treeLine []string) ([]treeSquare) {
-	ts_queue := []treeSquare{}
+	ts_set := []treeSquare{}
 	for i:=ts.t1.col+1; i<len(treeLine);i++ {
 		if treeLine[i] == "#" {
-			ts_queue = append(ts_queue, treeSquare{
+			edge := i - ts.t1.col
+			tree := treeSquare{
 				t1:		ts.t1,
 				t2:		tree{
 						row:	ts.t1.row,
 						col:	i,
 				},
-				edge:	i - ts.t1.col,
-			})
+				t3:		tree{
+						row:	ts.t1.row + edge,
+						col:	ts.t1.col,
+				},
+				t4:		tree{
+						row:	ts.t1.row + edge,
+						col:	ts.t1.col + edge,
+				},
+			}
+			ts_set = append(ts_set, tree)
 		}
 	}
-	return ts_queue
+	return ts_set
+}
+
+func is_square (ts treeSquare, tf [][]string) bool {
+	if ts.t3.row > len(tf)-1 {
+		return false
+	} else if tf[ts.t3.row][ts.t3.col] != "#" || tf[ts.t4.row][ts.t4.col] != "#" {
+		return false
+	}
+	return true
 }

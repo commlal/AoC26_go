@@ -16,14 +16,10 @@ type treeSquare struct{
 	t2		tree
 	t3		tree
 	t4		tree
-	edge	int
 }
 
 func main() {
-	//day3ptOne("test0.txt")
-	//day3ptOne("test1.txt")
-	//day3ptOne("test2.txt")
-	day3ptOne("test5.txt")
+	day3ptOne("data.txt")
 	//day3ptTwo("test.txt")
 }
 
@@ -42,7 +38,6 @@ func day3ptOne (filename string) {
 				break
 			}
 			if cell == "#" {
-				fmt.Printf("DEBUG -- Tree found at (%v, %v)\n", i, j)
 				ts := treeSquare{
 					t1:	tree{
 					row:	i,
@@ -53,13 +48,16 @@ func day3ptOne (filename string) {
 				if len(ts_queue) == 0 {
 					break
 				}
-				for _, ts := range(ts_queue){
-					fmt.Printf("DEBUG -- Checking: %v\n", ts)
+				for _, tree := range(ts_queue){
+					if is_square(tree, treeField) {
+						result = append(result, tree)
+					}
 				}
+
 			}
 		}
 	}
-	fmt.Printf(color.GreenString("RESULT -- Number of tree squares found: %d\n", result))
+	fmt.Printf(color.GreenString("RESULT -- Number of tree squares found: %d\n", len(result)))
 
 }
 
