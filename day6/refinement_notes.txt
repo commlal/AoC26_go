@@ -1,0 +1,1 @@
+Change findMiddleLight to get just one edge and the length of the other edge
