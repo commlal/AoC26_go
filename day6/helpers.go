@@ -183,4 +183,58 @@ func findNextStep(r columns, lightMap map[string][]string) columns {
 	return findNextStep(r, lightMap)
 }
 
+func buildTidyLights(tidyLights [][]string, edge []string, lightMap map[string][]string) [][]string{
+	nr := []string{edge[len(tidyLights)]}
+	i := 1
+	for i < len(edge) {
+		n := []string{tidyLights[len(tidyLights)-1][i-1], tidyLights[len(tidyLights)-1][i]}
+		pr := tidyLights[len(tidyLights)-1][i]
+		for _, light := range(lightMap[nr[len(nr)-1]]) {
+			if slices.Contains(lightMap[pr], light) && !slices.Contains(n, light) {
+				nr = append(nr, light)
+				break
+			}
+		}
+		i++
+	}
+	tidyLights = append(tidyLights, nr)
+	if len(tidyLights) == len(edge) {
+		return tidyLights
+	}
+	return buildTidyLights(tidyLights, edge, lightMap)
+}
 
+func printLights(tl [][]string) {
+	for _, lr := range(tl) {
+		for j, l := range(lr) {
+			if j == len(lr) - 1 {
+				fmt.Printf("--%s\n", l)
+			} else {
+				fmt.Printf("--%s--", l)
+			}
+		}
+		
+	}
+}
+
+type Coord struct {
+	Name	string
+	x		int
+	y		int
+}
+
+func findPinLights (tl [][]string) []Coord{
+	cl := []string{"1", "2", "3", "2026", "1145"}
+	found := []Coord{}
+	for _, c := range(cl) {
+		coord := Coord{Name: c}
+		for i, lr := range(tl) {	
+			if slices.Contains(lr, c) {
+				coord.x = i
+				coord.y = slices.Index(lr, c)
+			}
+		}
+		found = append(found, coord)
+	}
+	return found
+}

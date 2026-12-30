@@ -32,6 +32,10 @@ func day6ptTwo (filename string) {
 	// Find corner and edge lights
 	cornerList, edgeList := edgeAndCorners(lightMap)
 	edges := findEdges(cornerList, edgeList)
+	tl := [][]string{edges[0]}
+	tl = buildTidyLights(tl, edges[1], lightMap)
+	pins := findPinLights(tl)
+	fmt.Printf("Pin Lights: %v\n", pins)
 
 	//fmt.Printf(color.GreenString("RESULT -- : %d\n\n", result))
 }

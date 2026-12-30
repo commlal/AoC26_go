@@ -24,7 +24,7 @@ func build_field(filename string) [][]string {
 	return treeField
 }
 
-func find_pairs (ts treeSquare, treeLine []string) ([]treeSquare) {
+func find_grid_pairs (ts treeSquare, treeLine []string) ([]treeSquare) {
 	ts_set := []treeSquare{}
 	for i:=ts.t1.col+1; i<len(treeLine);i++ {
 		if treeLine[i] == "#" {
@@ -50,11 +50,17 @@ func find_pairs (ts treeSquare, treeLine []string) ([]treeSquare) {
 	return ts_set
 }
 
-func is_square (ts treeSquare, tf [][]string) bool {
+func is_grid_square (ts treeSquare, tf [][]string) bool {
 	if ts.t3.row > len(tf)-1 {
 		return false
 	} else if tf[ts.t3.row][ts.t3.col] != "#" || tf[ts.t4.row][ts.t4.col] != "#" {
 		return false
 	}
 	return true
+}
+
+func find_ofset_pairs (ts treeSquare, treeLine []string, max_offset int) ([]treeSquare) {
+	ts_set := []treeSquare{}
+	
+	return ts_set
 }

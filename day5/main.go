@@ -13,7 +13,6 @@ func main() {
 
 func day5ptOne (buttonString string) {
 	fmt.Printf(color.CyanString("AoC26 -- Calculating Day 5 Part One Answer using %s\n"), buttonString)
-	results := []result{}
 	resultSet := make(map[string][]string)
 	buttons := parseButtons(buttonString) // Create list of available buttons
 	buttonCombos := buttonCombos(buttons)
@@ -22,10 +21,6 @@ func day5ptOne (buttonString string) {
 		for _, button := range(combo) {
 			display = pressButton(button, display)
 		}
-		results = append(results, result{
-			buttonCombos:	combo,
-			display:		display,
-		})
 		resultSet[display] = combo
 	}
 	finalTotal := calculateTotal(resultSet)
